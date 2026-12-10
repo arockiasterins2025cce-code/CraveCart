@@ -4,11 +4,11 @@ services:
     restart: unless-stopped
     ports:
       - "5000:5000"
+    env_file:
+      - ./backend/.env
     environment:
       NODE_ENV: development
       PORT: 5000
-      MONGODB_URI: ${MONGODB_URI:?Set MONGODB_URI to your MongoDB Atlas URI}
-      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in a root .env file}
       CLIENT_ORIGIN: http://localhost:5173
       CLOUDINARY_CLOUD_NAME: ${CLOUDINARY_CLOUD_NAME:-}
       CLOUDINARY_API_KEY: ${CLOUDINARY_API_KEY:-}

@@ -8,6 +8,6 @@
 - Verified 15 automated Node tests pass with zero failures.
 - Verified the Vite production build succeeds.
 - Verified `GET /api/health` returns HTTP 200 after MongoDB connection.
-- Configured `server/.env` for MongoDB Atlas.
+- Configured `backend/.env` for MongoDB Atlas.
 - Atlas startup verification is blocked until this machine's IP address is added to MongoDB Atlas Network Access.
 - Verified no high or critical npm audit findings after upgrading Mongoose 9; 18 moderate findings remain in Jest/transitive tooling and require a future dependency update.

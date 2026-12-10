@@ -5,7 +5,6 @@ import Category from "../models/Category.js";
 import Food from "../models/Food.js";
 
 dotenv.config({ path: fileURLToPath(new URL("../.env", import.meta.url)) });
-dotenv.config();
 
 const catalog = [
   { name: "Pizza", emoji: "🍕", dishes: [

@@ -27,7 +27,6 @@ import aiRoutes from "./routes/ai.js";
 import { errorHandler, notFound } from "./middleware/errors.js";
 
 dotenv.config({ path: fileURLToPath(new URL("./.env", import.meta.url)) });
-dotenv.config();
 import "express-async-errors";
 
 const app = express();

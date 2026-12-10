@@ -1,8 +1,8 @@
 # Demo guide
 
 1. Start MongoDB.
-2. Copy `server/.env.example` to `server/.env` and set a 32-character JWT secret.
-3. Run `npm run seed:admin`.
+2. Copy `backend/.env.example` to `backend/.env` and set a 32-character JWT secret.
+3. Run `npm run create-admin --workspace=backend`.
 4. Run `npm run seed:catalog`.
 5. Run `npm run dev`.
 6. Demonstrate customer signup, browse/search, cart and checkout.

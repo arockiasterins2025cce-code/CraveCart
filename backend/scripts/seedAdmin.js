@@ -4,7 +4,6 @@ import { connectDatabase } from "../config/db.js";
 import User from "../models/User.js";
 
 dotenv.config({ path: fileURLToPath(new URL("../.env", import.meta.url)) });
-dotenv.config();
 
 try {
   await connectDatabase();

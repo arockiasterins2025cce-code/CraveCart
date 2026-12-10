@@ -17,11 +17,11 @@ CraveCart is an existing MERN food-ordering application extended with customer, 
    npm install
    ```
 
-2. Copy `server/.env.example` to `server/.env`. Set `MONGODB_URI` to your MongoDB Atlas connection URI and a randomly generated `JWT_SECRET` of at least 32 characters. Set `ADMIN_NAME`, `ADMIN_EMAIL` and a private `ADMIN_PASSWORD` of at least 12 characters with at least three of lowercase, uppercase, numbers and symbols (maximum 72 UTF-8 bytes). Configure `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER` and `SMTP_PASS` to enable password reset emails; `SMTP_FROM` is optional and defaults to `SMTP_USER`. Set `CLIENT_URL` to the frontend origin used in email links; it defaults to `CLIENT_ORIGIN`. Keep credentials private in `.env`, never in source control. The server also reads a root `.env` if present.
+2. Copy `backend/.env.example` to `backend/.env`. Set `MONGODB_URI` to your MongoDB Atlas connection URI and a randomly generated `JWT_SECRET` of at least 32 characters. Set `ADMIN_NAME`, `ADMIN_EMAIL` and a private `ADMIN_PASSWORD` of at least 12 characters with at least three of lowercase, uppercase, numbers and symbols (maximum 72 UTF-8 bytes). Configure `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER` and `SMTP_PASS` to enable password reset emails; `SMTP_FROM` is optional and defaults to `SMTP_USER`. Set `CLIENT_URL` to the frontend origin used in email links; it defaults to `CLIENT_ORIGIN`. Keep credentials private in `backend/.env`, never in source control.
 3. Add your current IP address to the MongoDB Atlas Network Access allowlist, then create the initial administrator account:
 
    ```sh
-   npm run create-admin --workspace=server
+   npm run create-admin --workspace=backend
    ```
 
    This creates the configured admin or promotes the existing account with that email, updates its password, and clears any login lockout. If creating a new account is blocked by the obsolete unique `phone_1` index (the User schema has no phone field), the command removes only that exact index and retries. Admins are provisioned only through this private command; public signup offers customer and vendor roles only. Sign in through the app with `ADMIN_EMAIL` and `ADMIN_PASSWORD` and confirm the admin dashboard is available.
@@ -49,7 +49,7 @@ CraveCart is an existing MERN food-ordering application extended with customer, 
 - Daily, weekly and monthly subscription records with cancellation.
 - Group orders with invite codes, separate member selections, individual totals and creator-only checkout.
 - Server-priced checkout in INR: ₹40 delivery below ₹499, free delivery from ₹499, and a 5% discount from ₹1,000. Cash on delivery is available; card is a labelled mock option and never captures payment.
-- Food photos can be uploaded by approved vendors/admins as JPG, PNG or WebP up to 5 MB. Files are stored under `server/uploads`; use persistent storage in production.
+- Food photos can be uploaded by approved vendors/admins as JPG, PNG or WebP up to 5 MB. Files are stored under `backend/uploads`; use persistent storage in production.
 - Reviews are accepted only from customers with a delivered order for that dish.
 
 Prices are numeric rupee amounts in MongoDB. Re-running the catalog seed corrects the eight known starter prices only when they still match their legacy values; vendor-created foods and other existing prices are left untouched. Review any other records that were originally entered in another currency before publishing them.
@@ -69,10 +69,10 @@ The starter Tamil and Indian dishes use dish-matched image URLs. Re-running the 
 
 ```sh
 npm run build
-npm run test -w server
+npm run test -w backend
 ```
 
-`npm run build` creates the Vite production bundle in `client/dist`. `npm run start` starts the API. In production, serve the frontend over HTTPS, restrict `CLIENT_ORIGIN`, keep `JWT_SECRET` private, and ensure the upload directory is persistent and backed up.
+`npm run build` creates the Vite production bundle in `frontend/dist`. `npm run start` starts the API. In production, serve the frontend over HTTPS, restrict `CLIENT_ORIGIN`, keep `JWT_SECRET` private, and ensure the upload directory is persistent and backed up.
 
 ## API areas
 
@@ -124,7 +124,7 @@ The browser receives a `cravecart_session` HttpOnly, SameSite cookie. `Authoriza
 
 ## New environment variables
 
-Copy `.env.example` or `server/.env.example`. Add Cloudinary credentials to enable uploaded images. Add `AI_PROVIDER`, `AI_API_KEY`, `AI_MODEL` and optional Pinecone settings only when external providers are configured. The current AI assistant uses verified MongoDB catalogue data and does not claim a live external provider when credentials are absent.
+Copy `backend/.env.example` to `backend/.env`. Add Cloudinary credentials to enable uploaded images. Add `AI_PROVIDER`, `AI_API_KEY`, `AI_MODEL` and optional Pinecone settings only when external providers are configured. The current AI assistant uses verified MongoDB catalogue data and does not claim a live external provider when credentials are absent.
 
 ## Docker
 
@@ -133,4 +133,4 @@ docker compose up --build
 docker compose down
 ```
 
-Set `JWT_SECRET` in the root `.env` before Compose starts. MongoDB is health-checked before the API starts.
+Compose reads its environment from `backend/.env`. MongoDB is health-checked before the API starts.

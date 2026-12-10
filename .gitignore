@@ -1,6 +1,6 @@
 node_modules/
-client/dist/
-server/.env
-server/uploads/
+frontend/dist/
+backend/.env
+backend/uploads/
 .env
 npm-debug.log*

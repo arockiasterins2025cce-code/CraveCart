@@ -5,7 +5,6 @@ import { connectDatabase } from "./config/db.js";
 import User from "./models/User.js";
 
 dotenv.config({ path: fileURLToPath(new URL("./.env", import.meta.url)) });
-dotenv.config();
 
 function getAdminConfig() {
   const name = process.env.ADMIN_NAME?.trim();
@@ -13,7 +12,7 @@ function getAdminConfig() {
   const password = process.env.ADMIN_PASSWORD;
 
   if (!name || !email || !password) {
-    throw new Error("Set ADMIN_NAME, ADMIN_EMAIL, and ADMIN_PASSWORD in server/.env.");
+    throw new Error("Set ADMIN_NAME, ADMIN_EMAIL, and ADMIN_PASSWORD in backend/.env.");
   }
   if (name.length < 2 || name.length > 80) {
     throw new Error("ADMIN_NAME must be between 2 and 80 characters.");
