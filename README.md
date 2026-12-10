@@ -17,14 +17,14 @@ CraveCart is an existing MERN food-ordering application extended with customer, 
    npm install
    ```
 
-2. Copy `server/.env.example` to `server/.env`. Set `MONGODB_URI` to your MongoDB Atlas connection URI and a randomly generated `JWT_SECRET` of at least 32 characters. Set `ADMIN_NAME`, `ADMIN_EMAIL` and `ADMIN_PASSWORD`. Configure `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER` and `SMTP_PASS` to enable password reset emails; `SMTP_FROM` is optional and defaults to `SMTP_USER`. Set `CLIENT_URL` to the frontend origin used in email links; it defaults to `CLIENT_ORIGIN`. Keep credentials private in `.env`, never in source control. The server also reads a root `.env` if present.
+2. Copy `server/.env.example` to `server/.env`. Set `MONGODB_URI` to your MongoDB Atlas connection URI and a randomly generated `JWT_SECRET` of at least 32 characters. Set `ADMIN_NAME`, `ADMIN_EMAIL` and a private `ADMIN_PASSWORD` of at least 12 characters with at least three of lowercase, uppercase, numbers and symbols (maximum 72 UTF-8 bytes). Configure `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER` and `SMTP_PASS` to enable password reset emails; `SMTP_FROM` is optional and defaults to `SMTP_USER`. Set `CLIENT_URL` to the frontend origin used in email links; it defaults to `CLIENT_ORIGIN`. Keep credentials private in `.env`, never in source control. The server also reads a root `.env` if present.
 3. Add your current IP address to the MongoDB Atlas Network Access allowlist, then create the initial administrator account:
 
    ```sh
-   npm run seed:admin
+   npm run create-admin --workspace=server
    ```
 
-   Admins are provisioned only through this private seed command; public signup offers customer and vendor roles only.
+   This creates the configured admin or promotes the existing account with that email, updates its password, and clears any login lockout. If creating a new account is blocked by the obsolete unique `phone_1` index (the User schema has no phone field), the command removes only that exact index and retries. Admins are provisioned only through this private command; public signup offers customer and vendor roles only. Sign in through the app with `ADMIN_EMAIL` and `ADMIN_PASSWORD` and confirm the admin dashboard is available.
 4. Optionally add the starter categories and dishes, including Tamil and Indian meals:
 
    ```sh

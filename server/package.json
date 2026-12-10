@@ -8,6 +8,7 @@
     "start": "node server.js",
     "test": "node --test",
     "lint": "eslint .",
+    "create-admin": "node createAdmin.js",
     "seed:admin": "node scripts/seedAdmin.js",
     "seed:catalog": "node scripts/seedCatalog.js"
   },
