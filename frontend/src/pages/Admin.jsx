@@ -82,21 +82,22 @@ export default function Admin() {
       setSaving(false);
     }
 
-    async function handleImageUpload(event) {
-      const file = event.target.files?.[0];
-      if (!file) return;
-      setUploadingImage(true);
-      setError("");
-      try {
-        const image = await uploadFoodImage(file);
-        setDish((current) => ({ ...current, image }));
-        setNotice("Food image uploaded.");
-      } catch (requestError) {
-        setError(getErrorMessage(requestError));
-      } finally {
-        setUploadingImage(false);
-        event.target.value = "";
-      }
+  }
+
+  async function handleImageUpload(event) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    setUploadingImage(true);
+    setError("");
+    try {
+      const image = await uploadFoodImage(file);
+      setDish((current) => ({ ...current, image }));
+      setNotice("Food image uploaded.");
+    } catch (requestError) {
+      setError(getErrorMessage(requestError));
+    } finally {
+      setUploadingImage(false);
+      event.target.value = "";
     }
   }
 
